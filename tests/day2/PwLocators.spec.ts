@@ -1,59 +1,66 @@
 /*
-page.getByRole() to locate by explicit and implicit accessibility attributes.
-page.getByText() to locate by text content.
 
-page.getByLabel() to locate a form control by associated label's text.
-page.getByPlaceholder() to locate an input by placeholder.
+page.getByRole()- to locate by explicit and implicit accessibility attributes.
+page.getByAltText() -to locate an element, usually image, by its text alternative.
+page.getByText() -to locate by text content.
+page.getByLabel() -to locate a form control by associated label's text.
+page.getByTitle() -to locate an element by its title attribute.
+page.getByPlaceHolder() -to locate an input by placeholder.
+page.getByTestId()-to locate an element based on its data-testid attribute (other attributes can be configured).
 
-page.getByAltText() to locate an element, usually image, by its text alternative.
-
-page.getByTitle() to locate an element by its title attribute.
-page.getByTestId() to locate an element based on its data-testid attribute (other attributes can be configured).
 */
 
 import{test,expect,Locator} from "@playwright/test"
 
-test.beforeEach("Playwright locators",async ({page})=>{
-    await page.goto("https://sdetqa.vercel.app/pw-locators-demo-app");
+test.beforeEach("Playwright Locators",async({page})=>{
+
+  // await page.goto("https://sdetqa.vercel.app/pw-locators-demo-app");
+  await page.goto("http://127.0.0.1:5500/apps/pw-locators-demo-app.html");
 })
+
 //page.getByRole()
+test("Playwright Locator getByRole",async({page})=>{
 
-test("Playwright Locator getByRole",async ({page})=>{
-
-      
-         const projectslink:Locator= page.getByRole("link",{name:"Projects"});
-         await expect(projectslink).toBeVisible();
-        const signinBtn:Locator=page.getByRole("button",{name:"Sign In"});
-        await expect(signinBtn).toBeVisible();
-
-            await signinBtn.click();
+  const projectsLink:Locator=page.getByRole("link",{name:"Projects"});
+  await expect(projectsLink).toBeVisible();
+  
+  const signinBtn:Locator=page.getByRole("button",{name:"Sign In"});
+  await expect(signinBtn).toBeVisible();
+  await signinBtn.click();
 
 })
 
-//getByText 
-test("Playwright locators getByText",async ({page})=>{
-
-    const welcomeText=page.getByText("Welcome, John! 👋",{exact:true});
-   await expect(welcomeText).toBeVisible();
+//getByText  -- It will be used for the non-interactive elements
+test("Playwright locator getByText",async({page})=>{
+  //  const welcomeText=page.getByText("Welcome, John! 👋");
+  const welcomeText=page.getByText("Welcome, John! 👋",{exact:true});
+//  const welcomeText=page.getByText("Welcome, John 👋",{exact:false});
+  // const welcomeText=page.getByText(/welcome,[A-Za-z]+$/i);
+await expect(welcomeText).toBeVisible();
 
 })
 
-//page.getByLabel()
-
-test("Playwright Locators getByLabel",async ({page})=>{
- 
-     const emailField= page.getByLabel("Email Address");
+//getByLabel -- locating input using label
+test("Playwright Locator getByLabel",async({page})=>{
+       const emailField= page.getByLabel("Email Address");
      await expect(emailField).toBeVisible();
      await emailField.fill("Aravind.juloori@gmail.com");
+
+     await page.waitForTimeout(3000);
 })
 
-//page.getByPlaceholder()
+
+
+//page.getByPlaceholder() -- locating the input fields if we dont have the label
 test("Playwright Locators getByPlaceholder",async ({page})=>{
   
      const searchInput=page.getByPlaceholder("Search tests...");
      await expect(searchInput).toBeVisible();
      await searchInput.fill("Locators practise");
 })
+
+
+
 
  // 5) getByAltText() - Locate an image by its alt attribute text
   //identifies images (and similar elements) based on the alt attribute.

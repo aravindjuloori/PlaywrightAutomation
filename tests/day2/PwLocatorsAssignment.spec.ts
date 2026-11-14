@@ -2,11 +2,11 @@ import{test,expect} from "@playwright/test"
 
 const URL="https://sdetqa.vercel.app/pw-locators-practice-app";
 
-test.beforeEach(async({page})=>{
+test.beforeEach("URL launch ",async({page})=>{
     await page.goto(URL);
 })
 
-test.afterEach(async({page})=>{
+test.afterEach("Browser close",async({page})=>{
      await page.close();
 })
 
@@ -14,16 +14,17 @@ test.afterEach(async({page})=>{
 
 test("Verify builtin getByRole Locator",async({page})=>{
 
-        await expect(page.getByText("Locate elements by their explicit or implicit ARIA roles.")).toBeVisible();
-        await expect(page.getByRole("button",{name:"Primary Action"})).toBeVisible();
-        await expect(page.getByRole("button",{name:"Toggle Button"})).toBeVisible();
-        await expect(page.getByRole("button",{name:"Div with button role"})).toBeVisible();
+    await expect(page.getByText("Locate elements by their explicit or implicit ARIA roles.")).toBeVisible();
+    await expect(page.getByRole("button",{name:'Primary Action'})).toBeVisible();
+    await expect(page.getByRole("button",{name:'Toggle Button'})).toBeVisible();
+    await expect(page.getByRole("button",{name:'Div with button role'})).toBeVisible();
 
-        await expect(page.getByRole("textbox",{name:"username"})).toBeVisible();
-        await expect(page.getByRole("checkbox",{name:' Accept terms'})).toBeEditable()
 
-        
-        await page.getByRole("link",{name:'Home'}).first().click();
+    await expect(page.getByRole("textbox",{name:'username'})).toBeVisible();
+    await expect(page.getByRole("checkbox",{name:'Accept terms'})).toBeVisible();
+    await expect(page.getByRole("checkbox",{name:'Accept terms'})).toBeEditable();
+
+     await page.getByRole("link",{name:'Home'}).first().click();
         await page.getByRole("link",{name:'Products'}).first().click();
         await page.getByRole("link",{name:'Contact'}).first().click();
 
@@ -40,10 +41,6 @@ await expect(page.getByText("Special: Unique text identifier")).toBeVisible();
 })
 
 
-
-
-
-
 //3. page.getByLabel() to locate a form control by associated label's text.
 test("Verify builtin getByLabel Locator",async({page})=>{
 
@@ -51,7 +48,10 @@ test("Verify builtin getByLabel Locator",async({page})=>{
     await page.getByLabel("Password:").fill("testing");
     await page.getByLabel("Your Age:").fill("20");
     await page.getByLabel(' Standard').check(); 
+     await page.waitForTimeout(4000);
     await page.getByLabel(' Express').check(); 
+
+    await page.waitForTimeout(4000);
     
 })
 
@@ -66,6 +66,7 @@ await page.getByRole("button", {name:'Search'}).click();
     
 })
 
+
 // 5.page.getByAltText() to locate an element, usually image, by its text alternative. 
 test("Verify builtin getByAltText Locator",async({page})=>{
 
@@ -73,7 +74,6 @@ const logo = page.getByAltText("logo image");
 await expect(logo).toBeVisible();
     
 })
-
 
 // 6. page.getByTitle() to locate an element by its title attribute.
 test("Verify builtin getByTitle Locator",async({page})=>{
@@ -83,8 +83,6 @@ await expect(page.getByTitle("HyperText Markup Language")).toHaveText("HTML");
 await expect(page.getByTitle("Tooltip text")).toHaveText("This text has a tooltip");
     
 })
-
-
 // 7. page.getByTestId() to locate an element based on its data-testid attribute (other attributes can be configured) 
 test("Verify builtin getByTestId Locator",async({page})=>{
 
