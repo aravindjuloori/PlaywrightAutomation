@@ -30,7 +30,7 @@ test("Verify radio buttons Actions",async({page})=>{
     expect(await maleradio.isChecked()).toBe(false);
     await maleradio.check();
     expect(await maleradio.isChecked()).toBe(true);
-     await expect(maleradio).toBeChecked();
+    await expect(maleradio).toBeChecked();
     await page.waitForTimeout(3000);
 
 
