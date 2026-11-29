@@ -166,22 +166,26 @@ await page.waitForTimeout(5000);
 })
 
 //  5. Submit Button Validation 
-test("Submit Button validation",async({page})=>{
- const submitbtn=page.getByRole("button",{name:'Submit'}).first();
+test("Submit button validation",async({page})=>{
+
+    const submitBtn=page.getByRole("button",{name:'submit'}).first();
+
     //Visibility
-    await expect(submitbtn).toBeVisible();
-    //clicking
-    await submitbtn.click();
-    //Enabling 
-    await expect(submitbtn).toBeEnabled();
-    await page.waitForTimeout(5000);
+    await expect(submitBtn).toBeVisible();
+
+    //clicking 
+    await submitBtn.click();
+
+     //Enabling 
+     await expect(submitBtn).toBeEnabled();
+     await page.waitForTimeout(5000)
 
 })
 
 
 //Leave all the fields empty and validate
-
 test("Empty form submission",async({page})=>{
+
         const nameField=page.getByLabel("Full name");
         const emailField=page.getByLabel("Email");
         const phoneField=page.getByLabel("Phone");
@@ -197,9 +201,9 @@ test("Empty form submission",async({page})=>{
 
         await expect(errormessage).toBeVisible();
         await expect(errormessage).toContainText("Please fix the following:");
-
 })
 
+//Enter invalid email format
 test("Invalid email format should throw an error",async({page})=>{
 
      const emailField=page.getByLabel("Email");
@@ -213,6 +217,7 @@ test("Invalid email format should throw an error",async({page})=>{
        await expect(errormessage).toContainText("Please enter a valid email address.");
 })
 
+
 //Enter more than 15 characters in the name field .Input should be restricted
 
 test("Full Name input should restrict more than 15 characters",async({page})=>{
@@ -225,7 +230,7 @@ test("Full Name input should restrict more than 15 characters",async({page})=>{
 })
 
 //Enter phone field should allow only numbers
-test.only("Enter phone field should allow only numbers",async({page})=>{
+test("Enter phone field should allow only numbers",async({page})=>{
     const phoneField=page.getByLabel("Phone");
      await phoneField.fill("123ABC456def789");
      await expect(phoneField).toHaveValue(/^[^A-Za-z]*$/);
@@ -233,5 +238,7 @@ test.only("Enter phone field should allow only numbers",async({page})=>{
 
 
 })
+
+
 
 })
